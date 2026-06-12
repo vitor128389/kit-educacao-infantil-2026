@@ -24,9 +24,14 @@ const staggerContainer = {
 export default function Home() {
   return (
     <div className="min-h-[100dvh] flex flex-col font-sans overflow-x-hidden">
-      
+
+      {/* STICKY PROMO BAR */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-red-600 text-white text-center py-2.5 px-4 font-black text-sm md:text-base tracking-wide shadow-md">
+        🔥 PROMOÇÃO VÁLIDA APENAS HOJE! 🔥
+      </div>
+
       {/* HERO SECTION */}
-      <section className="relative pt-24 pb-4 px-4 md:px-8 overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white flex justify-center">
+      <section className="relative pt-28 pb-4 px-4 md:px-8 overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white flex justify-center">
         {/* Decorative elements */}
         <motion.div animate={{ rotate: 360 }} transition={{ duration: 50, repeat: Infinity, ease: "linear" }} className="absolute top-10 left-10 text-yellow-400 opacity-60">
           <Star size={48} fill="currentColor" />
@@ -41,10 +46,6 @@ export default function Home() {
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="space-y-8">
-            <motion.div variants={fadeInUp} className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full font-bold text-sm mb-4">
-              🎉 O Melhor Material para Crianças
-            </motion.div>
-            
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl font-black text-slate-800 leading-tight tracking-tight">
               📚 Mais de 500 Atividades Educacionais para Imprimir!
             </motion.h1>
