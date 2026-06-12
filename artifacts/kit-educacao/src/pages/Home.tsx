@@ -276,7 +276,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 overflow-y-auto"
             onClick={() => setShowUpsell(false)}
           >
             <motion.div
@@ -285,7 +285,7 @@ export default function Home() {
               exit={{ scale: 0.85, opacity: 0, y: 40 }}
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 relative border-4 border-yellow-400"
+              className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 relative border-4 border-yellow-400 my-auto"
             >
               <button
                 onClick={() => setShowUpsell(false)}
@@ -294,33 +294,33 @@ export default function Home() {
                 <X size={22} />
               </button>
 
-              <div className="text-center mb-4">
-                <Badge className="bg-red-500 text-white font-black px-3 py-1 text-xs uppercase tracking-wider mb-3">
+              <div className="text-center mb-3">
+                <Badge className="bg-red-500 text-white font-black px-3 py-1 text-xs uppercase tracking-wider mb-2">
                   🔥 Oferta Especial
                 </Badge>
-                <h2 className="text-2xl font-black text-slate-800 leading-tight">
+                <h2 className="text-lg font-black text-slate-800 leading-tight">
                   Espera! Antes de continuar...
                 </h2>
-                <p className="text-slate-500 text-sm mt-2">
-                  Você está prestes a levar o Plano Básico, mas temos uma oferta exclusiva pra você:
+                <p className="text-slate-500 text-xs mt-1">
+                  Upgrade para o Premium por apenas R$17!
                 </p>
               </div>
 
-              <Card className="border-4 border-yellow-400 rounded-2xl mb-5">
-                <CardContent className="p-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Star className="text-yellow-500 fill-yellow-500" size={20} />
-                    <span className="font-black text-slate-800 text-lg">Plano Premium</span>
+              <Card className="border-2 border-yellow-400 rounded-2xl mb-4">
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Star className="text-yellow-500 fill-yellow-500" size={16} />
+                    <span className="font-black text-slate-800 text-base">Plano Premium</span>
                   </div>
-                  <div className="flex items-baseline gap-2 mb-3">
-                    <span className="text-slate-400 line-through text-sm">R$27</span>
-                    <span className="text-4xl font-black text-green-600">R$17</span>
-                    <span className="text-slate-500 text-sm font-bold">,00</span>
+                  <div className="flex items-baseline gap-1 mb-2">
+                    <span className="text-slate-400 line-through text-xs">R$27</span>
+                    <span className="text-3xl font-black text-green-600">R$17</span>
+                    <span className="text-slate-500 text-xs font-bold">,00</span>
                   </div>
-                  <div className="space-y-1.5">
-                    {["Tudo do Plano Básico", "🎁 Jogos de Memória das Letras", "🎁 Dominó das Sílabas", "🎁 Bingo do Alfabeto", "🎁 Caça-Palavras Infantil", "✅ Atualizações futuras"].map((item, i) => (
-                      <div key={i} className="flex items-center gap-2 text-sm text-slate-700">
-                        <CheckCircle2 size={15} className="text-green-500 shrink-0" />
+                  <div className="space-y-1">
+                    {["Tudo do Plano Básico", "🎁 Memória das Letras", "🎁 Dominó das Sílabas", "🎁 Bingo do Alfabeto", "🎁 Caça-Palavras Infantil", "✅ Atualizações futuras"].map((item, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
+                        <CheckCircle2 size={12} className="text-green-500 shrink-0" />
                         <span>{item}</span>
                       </div>
                     ))}
@@ -328,14 +328,14 @@ export default function Home() {
                 </CardContent>
               </Card>
 
-              <Button className="w-full py-3 text-xs font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow mb-3">
+              <Button className="w-full py-2.5 text-xs font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow mb-2">
                 SIM! PREMIUM POR R$17
               </Button>
               <button
                 onClick={() => setShowUpsell(false)}
                 className="w-full text-xs text-slate-400 hover:text-slate-600 underline transition-colors"
               >
-                Não, prefiro continuar com o Plano Básico por R$10
+                Não, prefiro o Plano Básico por R$10
               </button>
             </motion.div>
           </motion.div>
