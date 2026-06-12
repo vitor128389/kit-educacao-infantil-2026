@@ -328,8 +328,8 @@ export default function Home() {
                 </CardContent>
               </Card>
 
-              <Button className="w-full py-4 text-sm font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow mb-3">
-                SIM! QUERO O PREMIUM POR R$17
+              <Button className="w-full py-3 text-xs font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow mb-3">
+                SIM! PREMIUM POR R$17
               </Button>
               <button
                 onClick={() => setShowUpsell(false)}
