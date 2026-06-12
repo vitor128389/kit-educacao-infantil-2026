@@ -52,8 +52,8 @@ export default function Home() {
               📚 Mais de 500 Atividades Educacionais para Imprimir!
             </motion.h1>
             
-            <motion.p variants={fadeInUp} className="text-lg md:text-2xl text-slate-600 max-w-3xl mx-auto">
-              Ajude no desenvolvimento das crianças com atividades educativas prontas para imprimir. Ideal para pais, mães, professores e reforço escolar.
+            <motion.p variants={fadeInUp} className="text-base md:text-xl text-slate-600 max-w-2xl mx-auto">
+              Ideal para pais, mães e professores que desejam estimular a leitura, escrita e raciocínio das crianças de maneira divertida.
             </motion.p>
             
             <motion.div variants={fadeInUp} className="pt-4">
