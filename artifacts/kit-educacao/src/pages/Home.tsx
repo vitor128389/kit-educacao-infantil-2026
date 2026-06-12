@@ -242,18 +242,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA SECTION */}
-      <section className="py-24 px-4 bg-gradient-to-tr from-primary to-blue-400 text-white text-center relative overflow-hidden">
-        <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 4, repeat: Infinity }} className="absolute top-10 right-20 text-white/20">
-          <Sparkles size={64} />
-        </motion.div>
-        <div className="max-w-4xl mx-auto relative z-10">
+      {/* POST-FAQ CTA */}
+      <section className="py-12 px-4 bg-white">
+        <div className="max-w-xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">Pronto para transformar o aprendizado?</h2>
-            <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">Garanta agora seu acesso ao maior e mais completo kit de atividades infantis.</p>
-            <Button size="default" className="h-11 px-8 text-sm font-black rounded-full bg-yellow-400 hover:bg-yellow-500 text-slate-900 shadow-xl hover:scale-105 transition-all duration-300">
-              QUERO MEU KIT AGORA
-            </Button>
+            <Card className="border-2 border-green-400 rounded-3xl shadow-md text-center p-8">
+              <CardContent className="p-0 flex flex-col items-center gap-4">
+                <p className="text-2xl font-black text-slate-800">✅ Já tirei minhas dúvidas,<br/>quero comprar!</p>
+                <p className="text-slate-500 text-sm">Clique abaixo e escolha seu plano</p>
+                <Button
+                  onClick={() => document.getElementById("plano-basico")?.scrollIntoView({ behavior: "smooth" })}
+                  className="h-11 px-8 text-sm font-black rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300 pulse-glow"
+                >
+                  VER OS PLANOS
+                </Button>
+              </CardContent>
+            </Card>
           </motion.div>
         </div>
       </section>
