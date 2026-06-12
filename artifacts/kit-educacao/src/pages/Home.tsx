@@ -55,7 +55,7 @@ export default function Home() {
             </motion.p>
             
             <motion.div variants={fadeInUp} className="pt-4">
-              <Button size="default" className="h-11 px-8 text-base font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
+              <Button size="default" onClick={() => document.getElementById("planos")?.scrollIntoView({ behavior: "smooth" })} className="h-11 px-8 text-base font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
                 QUERO RECEBER AGORA
               </Button>
             </motion.div>
@@ -102,7 +102,7 @@ export default function Home() {
       </section>
 
       {/* PRICING SECTION */}
-      <section className="py-24 px-4 bg-white relative">
+      <section id="planos" className="py-24 px-4 bg-white relative">
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Escolha Seu Plano</h2>
