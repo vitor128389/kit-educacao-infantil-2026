@@ -193,17 +193,17 @@ export default function Home() {
       </section>
 
       {/* GUARANTEE SECTION */}
-      <section className="py-16 px-4 bg-slate-900 text-white">
+      <section className="py-16 px-4 bg-white">
         <div className="max-w-4xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            <Card className="bg-slate-800 border-slate-700 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+            <Card className="bg-white border-2 border-green-400 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden shadow-md">
               <div className="absolute -left-10 -bottom-10 opacity-5">
                 <ShieldCheck size={200} />
               </div>
               <CardContent className="relative z-10 flex flex-col items-center p-0">
-                <ShieldCheck size={64} className="text-green-400 mb-6" />
-                <h2 className="text-3xl md:text-4xl font-black mb-4">Garantia de 7 Dias</h2>
-                <p className="text-xl text-slate-300 max-w-2xl">
+                <ShieldCheck size={64} className="text-green-500 mb-6" />
+                <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">Garantia de 7 Dias</h2>
+                <p className="text-xl text-slate-600 max-w-2xl">
                   Risco zero! Se por qualquer motivo você não ficar satisfeito com o material, poderá solicitar o reembolso integral dentro do prazo de 7 dias.
                 </p>
               </CardContent>
