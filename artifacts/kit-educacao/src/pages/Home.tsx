@@ -1,0 +1,268 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { CheckCircle2, ShieldCheck, Star, Gift, BookOpen, Pencil, Sparkles, Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+export default function Home() {
+  return (
+    <div className="min-h-[100dvh] flex flex-col font-sans overflow-x-hidden">
+      
+      {/* HERO SECTION */}
+      <section className="relative pt-24 pb-32 px-4 md:px-8 overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white flex justify-center">
+        {/* Decorative elements */}
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 50, repeat: Infinity, ease: "linear" }} className="absolute top-10 left-10 text-yellow-400 opacity-60">
+          <Star size={48} fill="currentColor" />
+        </motion.div>
+        <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute top-20 right-10 md:right-32 text-primary opacity-40">
+          <BookOpen size={56} />
+        </motion.div>
+        <motion.div animate={{ rotate: [-10, 10, -10] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-20 left-20 md:left-40 text-accent opacity-50">
+          <Pencil size={42} />
+        </motion.div>
+        <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-32 right-20 text-destructive opacity-40">
+          <Heart size={48} fill="currentColor" />
+        </motion.div>
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="space-y-8">
+            <motion.div variants={fadeInUp} className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full font-bold text-sm mb-4">
+              🎉 O Melhor Material para Crianças
+            </motion.div>
+            
+            <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl font-black text-slate-800 leading-tight tracking-tight">
+              📚 Mais de 500 Atividades Educacionais para Imprimir!
+            </motion.h1>
+            
+            <motion.p variants={fadeInUp} className="text-lg md:text-2xl text-slate-600 max-w-3xl mx-auto">
+              Ajude no desenvolvimento das crianças com atividades educativas prontas para imprimir. Ideal para pais, mães, professores e reforço escolar.
+            </motion.p>
+            
+            <motion.div variants={fadeInUp} className="pt-8">
+              <Button size="lg" className="h-16 px-10 text-xl font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
+                QUERO RECEBER AGORA
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* BENEFITS SECTION */}
+      <section className="py-20 px-4 bg-slate-50 relative">
+        <div className="max-w-6xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInUp} className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Por que escolher nosso kit?</h2>
+            <p className="text-slate-600 text-lg">Tudo que você precisa em um só lugar</p>
+          </motion.div>
+
+          <motion.div 
+            initial="hidden" 
+            whileInView="visible" 
+            viewport={{ once: true }} 
+            variants={staggerContainer} 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {[
+              { title: "Material em PDF", color: "bg-blue-100 text-blue-600" },
+              { title: "Imprima quantas vezes quiser", color: "bg-green-100 text-green-600" },
+              { title: "Ideal para crianças de 3 a 8 anos", color: "bg-yellow-100 text-yellow-600" },
+              { title: "Aprendizado divertido", color: "bg-purple-100 text-purple-600" },
+              { title: "Recebimento imediato", color: "bg-pink-100 text-pink-600" },
+              { title: "Acesso vitalício", color: "bg-orange-100 text-orange-600" }
+            ].map((benefit, i) => (
+              <motion.div key={i} variants={fadeInUp}>
+                <Card className="border-none shadow-md hover:shadow-xl transition-shadow duration-300 rounded-3xl overflow-hidden group">
+                  <CardContent className="p-6 flex items-center gap-4">
+                    <div className={`p-3 rounded-2xl ${benefit.color} group-hover:scale-110 transition-transform duration-300`}>
+                      <CheckCircle2 size={28} />
+                    </div>
+                    <span className="font-bold text-slate-700 text-lg">{benefit.title}</span>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* PRICING SECTION */}
+      <section className="py-24 px-4 bg-white relative">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Escolha Seu Plano</h2>
+            <p className="text-slate-600 text-lg">Pagamento único. Sem mensalidades.</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            {/* Basic Plan */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+              <Card className="h-full border-2 border-slate-100 shadow-sm hover:shadow-md transition-shadow rounded-3xl flex flex-col">
+                <CardContent className="p-8 flex flex-col flex-1">
+                  <div className="mb-6">
+                    <h3 className="text-2xl font-bold text-slate-800 mb-2">Plano Básico</h3>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-4xl font-black text-slate-900">R$10</span>
+                      <span className="text-slate-500">,00</span>
+                    </div>
+                  </div>
+                  <p className="text-slate-600 mb-6 font-medium">Mais de 500 Atividades Educacionais para Imprimir.</p>
+                  
+                  <div className="space-y-4 mb-8 flex-1">
+                    {["Alfabetização", "Vogais", "Sílabas", "Números", "Coordenação motora", "Matemática básica"].map((item, i) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <CheckCircle2 className="text-green-500 shrink-0" size={20} />
+                        <span className="text-slate-700">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <Button className="w-full py-6 text-lg font-bold rounded-2xl bg-slate-800 hover:bg-slate-900 text-white mt-auto">
+                    QUERO O PLANO BÁSICO
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Premium Plan */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="relative">
+              <div className="absolute -top-4 left-0 right-0 flex justify-center z-10">
+                <Badge className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black px-4 py-1 text-sm border-2 border-white shadow-sm uppercase tracking-wider flex gap-1 items-center">
+                  🔥 Mais Vendido
+                </Badge>
+              </div>
+              <Card className="h-full border-4 border-yellow-400 gold-glow shadow-xl rounded-3xl flex flex-col relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-6 opacity-10">
+                  <Star size={100} className="text-yellow-500" />
+                </div>
+                <CardContent className="p-8 flex flex-col flex-1 relative z-10">
+                  <div className="mb-6">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Star className="text-yellow-500 fill-yellow-500" size={24} />
+                      <h3 className="text-2xl font-bold text-slate-800">Plano Premium</h3>
+                    </div>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-5xl font-black text-slate-900">R$27</span>
+                      <span className="text-slate-500 font-bold">,00</span>
+                    </div>
+                  </div>
+                  <p className="text-slate-800 font-bold mb-6">Tudo do Plano Básico + 4 Bônus Exclusivos!</p>
+                  
+                  <div className="space-y-4 mb-8 flex-1">
+                    <div className="p-4 bg-yellow-50 rounded-2xl space-y-3 border border-yellow-100 mb-6">
+                      <p className="font-bold text-slate-800 text-sm uppercase tracking-wider">🎁 Bônus Inclusos:</p>
+                      {["Jogos de Memória das Letras", "Dominó das Sílabas", "Bingo do Alfabeto", "Caça-Palavras Infantil"].map((item, i) => (
+                        <div key={i} className="flex items-start gap-2">
+                          <Gift className="text-yellow-600 shrink-0 mt-0.5" size={18} />
+                          <span className="text-slate-700 font-semibold">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                    
+                    {["Arquivos em PDF", "Acesso vitalício", "Recebimento imediato", "Atualizações futuras"].map((item, i) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <CheckCircle2 className="text-green-500 shrink-0" size={20} />
+                        <span className="text-slate-700 font-medium">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <Button className="w-full py-8 text-xl font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow hover:scale-[1.02] transition-transform shadow-lg mt-auto">
+                    QUERO O PLANO PREMIUM
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* GUARANTEE SECTION */}
+      <section className="py-16 px-4 bg-slate-900 text-white">
+        <div className="max-w-4xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            <Card className="bg-slate-800 border-slate-700 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+              <div className="absolute -left-10 -bottom-10 opacity-5">
+                <ShieldCheck size={200} />
+              </div>
+              <CardContent className="relative z-10 flex flex-col items-center p-0">
+                <ShieldCheck size={64} className="text-green-400 mb-6" />
+                <h2 className="text-3xl md:text-4xl font-black mb-4">Garantia de 7 Dias</h2>
+                <p className="text-xl text-slate-300 max-w-2xl">
+                  Risco zero! Se por qualquer motivo você não ficar satisfeito com o material, poderá solicitar o reembolso integral dentro do prazo de 7 dias.
+                </p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section className="py-24 px-4 bg-slate-50">
+        <div className="max-w-3xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Perguntas Frequentes</h2>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              {[
+                { q: "O material é físico ou digital?", a: "Digital. Você receberá os arquivos em PDF para baixar e imprimir em casa ou na gráfica." },
+                { q: "Recebo na hora?", a: "Sim. O acesso é liberado imediatamente no seu e-mail após a confirmação do pagamento." },
+                { q: "Posso imprimir quantas vezes quiser?", a: "Sim. O material é 100% seu e pode ser impresso ilimitadamente, para sempre." },
+                { q: "Para qual idade é indicado?", a: "As atividades foram desenvolvidas especialmente para crianças de 3 a 8 anos de idade." },
+                { q: "Tem garantia?", a: "Sim. Você possui garantia incondicional de 7 dias." }
+              ].map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`} className="bg-white border border-slate-200 rounded-2xl px-6 data-[state=open]:shadow-md transition-all">
+                  <AccordionTrigger className="text-lg font-bold text-slate-800 hover:no-underline py-6 text-left">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-slate-600 text-lg pb-6">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA SECTION */}
+      <section className="py-24 px-4 bg-gradient-to-tr from-primary to-blue-400 text-white text-center relative overflow-hidden">
+        <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 4, repeat: Infinity }} className="absolute top-10 right-20 text-white/20">
+          <Sparkles size={64} />
+        </motion.div>
+        <div className="max-w-4xl mx-auto relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">Pronto para transformar o aprendizado?</h2>
+            <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">Garanta agora seu acesso ao maior e mais completo kit de atividades infantis.</p>
+            <Button size="lg" className="h-16 px-12 text-xl font-black rounded-full bg-yellow-400 hover:bg-yellow-500 text-slate-900 shadow-xl hover:scale-105 transition-all duration-300">
+              QUERO MEU KIT AGORA
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-slate-950 text-slate-400 py-10 text-center px-4">
+        <p className="font-medium">© 2026 Kit Educação Infantil Completo - Todos os direitos reservados.</p>
+      </footer>
+    </div>
+  );
+}

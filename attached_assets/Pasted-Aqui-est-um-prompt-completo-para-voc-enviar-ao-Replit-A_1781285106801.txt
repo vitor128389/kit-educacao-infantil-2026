@@ -1,0 +1,151 @@
+Aqui está um prompt completo para você enviar ao Replit AI e criar uma página de vendas profissional:
+
+Crie uma página de vendas moderna, profissional, colorida e totalmente responsiva para um produto digital chamado "Kit Educação Infantil Completo".
+
+O tema do site deve ser infantil, utilizando cores alegres, elementos educativos, ilustrações de livros, lápis, letras do alfabeto, números, crianças estudando e ícones coloridos.
+
+### Seção Hero
+
+Título principal:
+
+📚 Mais de 500 Atividades Educacionais para Imprimir!
+
+Subtítulo:
+
+Ajude no desenvolvimento das crianças com atividades educativas prontas para imprimir. Ideal para pais, mães, professores e reforço escolar.
+
+Botão principal:
+
+QUERO RECEBER AGORA
+
+Adicionar uma imagem ilustrativa infantil ao lado.
+
+---
+
+### Benefícios
+
+Criar uma seção com cards coloridos contendo:
+
+✅ Material em PDF
+
+✅ Imprima quantas vezes quiser
+
+✅ Ideal para crianças de 3 a 8 anos
+
+✅ Aprendizado divertido
+
+✅ Recebimento imediato
+
+✅ Acesso vitalício
+
+---
+
+### Seção "Escolha Seu Plano"
+
+Criar dois cards de preços lado a lado.
+
+#### Plano Básico - R$10
+
+Mais de 500 Atividades Educacionais para Imprimir.
+
+Inclui:
+
+* Alfabetização
+* Vogais
+* Sílabas
+* Números
+* Coordenação motora
+* Matemática básica
+
+Botão verde:
+
+QUERO O PLANO BÁSICO
+
+---
+
+#### ⭐ Plano Premium - R$27
+
+Adicionar selo:
+
+🔥 MAIS VENDIDO
+
+Tudo do Plano Básico +
+
+🎁 Bônus 1
+Jogos de Memória das Letras
+
+🎁 Bônus 2
+Dominó das Sílabas
+
+🎁 Bônus 3
+Bingo do Alfabeto
+
+🎁 Bônus 4
+Caça-Palavras Infantil
+
+Adicionar benefícios:
+
+✅ Arquivos em PDF
+
+✅ Acesso vitalício
+
+✅ Recebimento imediato
+
+✅ Atualizações futuras
+
+Botão em destaque:
+
+QUERO O PLANO PREMIUM
+
+Destacar esse plano com borda dourada e efeito de destaque.
+
+---
+
+### Seção de Garantia
+
+Adicionar uma caixa elegante com:
+
+🛡️ Garantia de 7 Dias
+
+Se por qualquer motivo você não ficar satisfeito, poderá solicitar o reembolso dentro do prazo de 7 dias.
+
+---
+
+### Perguntas Frequentes
+
+1. O material é físico ou digital?
+
+Resposta:
+Digital. Você receberá os arquivos em PDF para baixar e imprimir.
+
+2. Recebo na hora?
+
+Resposta:
+Sim. O acesso é liberado imediatamente após a confirmação do pagamento.
+
+3. Posso imprimir quantas vezes quiser?
+
+Resposta:
+Sim. O material é seu e pode ser impresso ilimitadamente.
+
+4. Para qual idade é indicado?
+
+Resposta:
+Ideal para crianças de 3 a 8 anos.
+
+5. Tem garantia?
+
+Resposta:
+Sim. Você possui garantia de 7 dias.
+
+---
+
+### Rodapé
+
+Adicionar:
+
+© 2026 Kit Educação Infantil Completo - Todos os direitos reservados.
+
+Utilizar design moderno, sombras suaves, animações ao rolar a página, efeito hover nos botões e aparência profissional semelhante às páginas de vendas mais modernas do mercado.
+
+Utilizar HTML, CSS e JavaScript em um único projeto, com visual premium e otimizado para celulares.
