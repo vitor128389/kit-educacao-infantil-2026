@@ -34,9 +34,7 @@ export default function Home() {
         <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute top-20 right-10 md:right-32 text-primary opacity-40">
           <BookOpen size={56} />
         </motion.div>
-        <motion.div animate={{ rotate: [-10, 10, -10] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-20 left-20 md:left-40 text-accent opacity-50">
-          <Pencil size={42} />
-        </motion.div>
+
         <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-32 right-20 text-destructive opacity-40">
           <Heart size={48} fill="currentColor" />
         </motion.div>
@@ -56,7 +54,7 @@ export default function Home() {
             </motion.p>
             
             <motion.div variants={fadeInUp} className="pt-8">
-              <Button size="lg" className="h-16 px-10 text-xl font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
+              <Button size="default" className="h-11 px-8 text-base font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
                 QUERO RECEBER AGORA
               </Button>
             </motion.div>
