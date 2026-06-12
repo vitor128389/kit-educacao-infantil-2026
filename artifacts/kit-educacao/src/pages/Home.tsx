@@ -26,7 +26,7 @@ export default function Home() {
     <div className="min-h-[100dvh] flex flex-col font-sans overflow-x-hidden">
       
       {/* HERO SECTION */}
-      <section className="relative pt-24 pb-32 px-4 md:px-8 overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white flex justify-center">
+      <section className="relative pt-24 pb-4 px-4 md:px-8 overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white flex justify-center">
         {/* Decorative elements */}
         <motion.div animate={{ rotate: 360 }} transition={{ duration: 50, repeat: Infinity, ease: "linear" }} className="absolute top-10 left-10 text-yellow-400 opacity-60">
           <Star size={48} fill="currentColor" />
@@ -53,7 +53,7 @@ export default function Home() {
               Ajude no desenvolvimento das crianças com atividades educativas prontas para imprimir. Ideal para pais, mães, professores e reforço escolar.
             </motion.p>
             
-            <motion.div variants={fadeInUp} className="pt-8">
+            <motion.div variants={fadeInUp} className="pt-4">
               <Button size="default" className="h-11 px-8 text-base font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
                 QUERO RECEBER AGORA
               </Button>
@@ -63,7 +63,7 @@ export default function Home() {
       </section>
 
       {/* BENEFITS SECTION */}
-      <section className="py-20 px-4 bg-slate-50 relative">
+      <section className="pt-10 pb-20 px-4 bg-slate-50 relative">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInUp} className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Por que escolher nosso kit?</h2>
