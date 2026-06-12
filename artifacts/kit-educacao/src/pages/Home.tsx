@@ -198,34 +198,34 @@ export default function Home() {
       <section className="py-10 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-2">O que as mães estão falando 💬</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-2">O que as professoras e mães estão falando 💬</h2>
             <p className="text-slate-500 text-base">Quem já comprou e amou!</p>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 name: "Camila Souza",
-                city: "São Paulo, SP",
+                city: "Mãe • São Paulo, SP",
                 avatar: "CS",
                 color: "bg-pink-400",
                 stars: 5,
                 text: "Gente, que material INCRÍVEL! Minha filha de 5 anos tá viciada nas atividades, ela mesma pede pra fazer todo dia! Valeu cada centavo, comprei o premium e não me arrependo nem um pouco 🙌"
               },
               {
-                name: "Rafael Mendes",
-                city: "Belo Horizonte, MG",
-                avatar: "RM",
-                color: "bg-blue-400",
+                name: "Priscila Andrade",
+                city: "Professora • Fortaleza, CE",
+                avatar: "PA",
+                color: "bg-purple-400",
                 stars: 5,
-                text: "Cara, eu tava cético no começo achei que era mais do mesmo, mas esse kit é outra coisa! Meu filho de 6 anos aprendeu as sílabas muito mais rápido com o dominó. Cheguei até a indicar pra professora da escola dele 🔥"
+                text: "Uso em sala de aula há dois meses e meus alunos amaram demais! As atividades são muito bem pensadas, dá pra usar no reforço e também pra introduzir conteúdo novo. Comprei pra turma inteira e valeu muito a pena 👏"
               },
               {
-                name: "Juliana Ferreira",
-                city: "Recife, PE",
-                avatar: "JF",
-                color: "bg-green-400",
+                name: "Lucas Oliveira",
+                city: "Professor • Campinas, SP",
+                avatar: "LO",
+                color: "bg-blue-400",
                 stars: 5,
-                text: "Minha nossa, chegou rapidinho no email e já imprimi tudo! As atividades são lindas e muito bem feitas. Minha neta tá amando demais, fica pedindo mais folhinha toda hora kkk. Super recomendo pra quem tem criança em casa! ❤️"
+                text: "Cara, como professor de ensino fundamental eu fico impressionado com a qualidade. As crianças se engajam muito mais do que com as atividades tradicionais. O bingo do alfabeto então é um sucesso total na sala 🔥"
               }
             ].map((t, i) => (
               <motion.div key={i} variants={fadeInUp}>
