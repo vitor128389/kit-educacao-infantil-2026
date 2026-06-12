@@ -42,7 +42,7 @@ export default function Home() {
           <BookOpen size={56} />
         </motion.div>
 
-        <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-32 right-20 text-destructive opacity-40">
+        <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-6 left-16 text-destructive opacity-40">
           <Heart size={48} fill="currentColor" />
         </motion.div>
 
