@@ -31,7 +31,7 @@ export default function Home() {
       </div>
 
       {/* HERO SECTION */}
-      <section className="relative pt-28 pb-4 px-4 md:px-8 overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white flex justify-center">
+      <section className="relative pt-28 pb-4 px-4 md:px-8 overflow-hidden bg-white flex justify-center">
         {/* Decorative elements */}
         <motion.div animate={{ rotate: 360 }} transition={{ duration: 50, repeat: Infinity, ease: "linear" }} className="absolute top-10 left-10 text-yellow-400 opacity-60">
           <Star size={48} fill="currentColor" />
@@ -55,7 +55,7 @@ export default function Home() {
             </motion.p>
             
             <motion.div variants={fadeInUp} className="pt-4">
-              <Button size="default" onClick={() => document.getElementById("planos")?.scrollIntoView({ behavior: "smooth" })} className="h-11 px-8 text-base font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
+              <Button size="default" onClick={() => document.getElementById("plano-basico")?.scrollIntoView({ behavior: "smooth" })} className="h-11 px-8 text-base font-bold rounded-full pulse-glow bg-green-500 hover:bg-green-600 text-white shadow-lg hover:scale-105 transition-all duration-300">
                 QUERO RECEBER AGORA
               </Button>
             </motion.div>
@@ -64,7 +64,7 @@ export default function Home() {
       </section>
 
       {/* BENEFITS SECTION */}
-      <section className="pt-10 pb-20 px-4 bg-slate-50 relative">
+      <section className="pt-10 pb-20 px-4 bg-white relative">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInUp} className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Por que escolher nosso kit?</h2>
@@ -87,7 +87,7 @@ export default function Home() {
               { title: "Acesso vitalício", color: "bg-orange-100 text-orange-600" }
             ].map((benefit, i) => (
               <motion.div key={i} variants={fadeInUp}>
-                <Card className="border-none shadow-md hover:shadow-xl transition-shadow duration-300 rounded-3xl overflow-hidden group">
+                <Card className="border-2 border-green-400 shadow-md hover:shadow-xl transition-shadow duration-300 rounded-3xl overflow-hidden group">
                   <CardContent className="p-6 flex items-center gap-4">
                     <div className={`p-3 rounded-2xl ${benefit.color} group-hover:scale-110 transition-transform duration-300`}>
                       <CheckCircle2 size={28} />
@@ -112,7 +112,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             {/* Basic Plan */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-              <Card className="h-full border-2 border-slate-100 shadow-sm hover:shadow-md transition-shadow rounded-3xl flex flex-col">
+              <Card id="plano-basico" className="h-full border-2 border-green-400 shadow-sm hover:shadow-md transition-shadow rounded-3xl flex flex-col">
                 <CardContent className="p-8 flex flex-col flex-1">
                   <div className="mb-6">
                     <h3 className="text-2xl font-bold text-slate-800 mb-2">Plano Básico</h3>
@@ -146,7 +146,7 @@ export default function Home() {
                   🔥 Mais Vendido
                 </Badge>
               </div>
-              <Card className="h-full border-4 border-yellow-400 gold-glow shadow-xl rounded-3xl flex flex-col relative overflow-hidden">
+              <Card className="h-full border-4 border-green-400 gold-glow shadow-xl rounded-3xl flex flex-col relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-6 opacity-10">
                   <Star size={100} className="text-yellow-500" />
                 </div>
@@ -213,7 +213,7 @@ export default function Home() {
       </section>
 
       {/* FAQ SECTION */}
-      <section className="py-24 px-4 bg-slate-50">
+      <section className="py-24 px-4 bg-white">
         <div className="max-w-3xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Perguntas Frequentes</h2>
@@ -251,7 +251,7 @@ export default function Home() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
             <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">Pronto para transformar o aprendizado?</h2>
             <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">Garanta agora seu acesso ao maior e mais completo kit de atividades infantis.</p>
-            <Button size="lg" className="h-16 px-12 text-xl font-black rounded-full bg-yellow-400 hover:bg-yellow-500 text-slate-900 shadow-xl hover:scale-105 transition-all duration-300">
+            <Button size="default" className="h-11 px-8 text-sm font-black rounded-full bg-yellow-400 hover:bg-yellow-500 text-slate-900 shadow-xl hover:scale-105 transition-all duration-300">
               QUERO MEU KIT AGORA
             </Button>
           </motion.div>
