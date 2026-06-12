@@ -194,22 +194,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* GUARANTEE SECTION */}
+      {/* TESTIMONIALS SECTION */}
       <section className="py-10 px-4 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            <Card className="bg-white border-2 border-green-400 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden shadow-md">
-              <div className="absolute -left-10 -bottom-10 opacity-5">
-                <ShieldCheck size={200} />
-              </div>
-              <CardContent className="relative z-10 flex flex-col items-center p-0">
-                <ShieldCheck size={64} className="text-green-500 mb-6" />
-                <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">Garantia de 7 Dias</h2>
-                <p className="text-xl text-slate-600 max-w-2xl">
-                  Risco zero! Se por qualquer motivo você não ficar satisfeito com o material, poderá solicitar o reembolso integral dentro do prazo de 7 dias.
-                </p>
-              </CardContent>
-            </Card>
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-2">O que as mães estão falando 💬</h2>
+            <p className="text-slate-500 text-base">Quem já comprou e amou!</p>
+          </motion.div>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                name: "Camila Souza",
+                city: "São Paulo, SP",
+                avatar: "CS",
+                color: "bg-pink-400",
+                stars: 5,
+                text: "Gente, que material INCRÍVEL! Minha filha de 5 anos tá viciada nas atividades, ela mesma pede pra fazer todo dia! Valeu cada centavo, comprei o premium e não me arrependo nem um pouco 🙌"
+              },
+              {
+                name: "Rafael Mendes",
+                city: "Belo Horizonte, MG",
+                avatar: "RM",
+                color: "bg-blue-400",
+                stars: 5,
+                text: "Cara, eu tava cético no começo achei que era mais do mesmo, mas esse kit é outra coisa! Meu filho de 6 anos aprendeu as sílabas muito mais rápido com o dominó. Cheguei até a indicar pra professora da escola dele 🔥"
+              },
+              {
+                name: "Juliana Ferreira",
+                city: "Recife, PE",
+                avatar: "JF",
+                color: "bg-green-400",
+                stars: 5,
+                text: "Minha nossa, chegou rapidinho no email e já imprimi tudo! As atividades são lindas e muito bem feitas. Minha neta tá amando demais, fica pedindo mais folhinha toda hora kkk. Super recomendo pra quem tem criança em casa! ❤️"
+              }
+            ].map((t, i) => (
+              <motion.div key={i} variants={fadeInUp}>
+                <Card className="border-2 border-green-400 rounded-3xl shadow-sm h-full">
+                  <CardContent className="p-6 flex flex-col gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-10 h-10 rounded-full ${t.color} flex items-center justify-center text-white font-black text-sm shrink-0`}>
+                        {t.avatar}
+                      </div>
+                      <div>
+                        <p className="font-black text-slate-800 text-sm">{t.name}</p>
+                        <p className="text-slate-400 text-xs">{t.city}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-0.5">
+                      {Array.from({ length: t.stars }).map((_, s) => (
+                        <Star key={s} size={14} className="text-yellow-400 fill-yellow-400" />
+                      ))}
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">"{t.text}"</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
@@ -258,6 +298,26 @@ export default function Home() {
                 >
                   VER OS PLANOS
                 </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* GUARANTEE SECTION */}
+      <section className="py-10 px-4 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            <Card className="bg-white border-2 border-green-400 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden shadow-md">
+              <div className="absolute -left-10 -bottom-10 opacity-5">
+                <ShieldCheck size={200} />
+              </div>
+              <CardContent className="relative z-10 flex flex-col items-center p-0">
+                <ShieldCheck size={64} className="text-green-500 mb-6" />
+                <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">Garantia de 7 Dias</h2>
+                <p className="text-xl text-slate-600 max-w-2xl">
+                  Risco zero! Se por qualquer motivo você não ficar satisfeito com o material, poderá solicitar o reembolso integral dentro do prazo de 7 dias.
+                </p>
               </CardContent>
             </Card>
           </motion.div>
