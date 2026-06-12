@@ -1,6 +1,6 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { CheckCircle2, ShieldCheck, Star, Gift, BookOpen, Pencil, Sparkles, Heart } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle2, ShieldCheck, Star, Gift, BookOpen, Pencil, Sparkles, Heart, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -22,6 +22,8 @@ const staggerContainer = {
 };
 
 export default function Home() {
+  const [showUpsell, setShowUpsell] = useState(false);
+
   return (
     <div className="min-h-[100dvh] flex flex-col font-sans overflow-x-hidden">
 
@@ -64,7 +66,7 @@ export default function Home() {
       </section>
 
       {/* BENEFITS SECTION */}
-      <section className="pt-10 pb-20 px-4 bg-white relative">
+      <section className="pt-10 pb-8 px-4 bg-white relative">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInUp} className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Por que escolher nosso kit?</h2>
@@ -102,7 +104,7 @@ export default function Home() {
       </section>
 
       {/* PRICING SECTION */}
-      <section id="planos" className="py-24 px-4 bg-white relative">
+      <section id="planos" className="pt-10 pb-20 px-4 bg-white relative">
         <div className="max-w-5xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Escolha Seu Plano</h2>
@@ -132,7 +134,7 @@ export default function Home() {
                     ))}
                   </div>
                   
-                  <Button className="w-full py-4 text-sm font-bold rounded-2xl bg-slate-800 hover:bg-slate-900 text-white mt-auto">
+                  <Button onClick={() => setShowUpsell(true)} className="w-full py-4 text-sm font-bold rounded-2xl bg-slate-800 hover:bg-slate-900 text-white mt-auto">
                     PLANO BÁSICO
                   </Button>
                 </CardContent>
@@ -193,7 +195,7 @@ export default function Home() {
       </section>
 
       {/* GUARANTEE SECTION */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-10 px-4 bg-white">
         <div className="max-w-4xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
             <Card className="bg-white border-2 border-green-400 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden shadow-md">
@@ -213,7 +215,7 @@ export default function Home() {
       </section>
 
       {/* FAQ SECTION */}
-      <section className="py-24 px-4 bg-white">
+      <section className="py-10 px-4 bg-white">
         <div className="max-w-3xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4">Perguntas Frequentes</h2>
@@ -243,7 +245,7 @@ export default function Home() {
       </section>
 
       {/* POST-FAQ CTA */}
-      <section className="py-12 px-4 bg-white">
+      <section className="pt-2 pb-10 px-4 bg-white">
         <div className="max-w-xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
             <Card className="border-2 border-green-400 rounded-3xl shadow-md text-center p-8">
@@ -266,6 +268,79 @@ export default function Home() {
       <footer className="bg-slate-950 text-slate-400 py-10 text-center px-4">
         <p className="font-medium">© 2026 Kit Educação Infantil Completo - Todos os direitos reservados.</p>
       </footer>
+
+      {/* UPSELL MODAL */}
+      <AnimatePresence>
+        {showUpsell && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60"
+            onClick={() => setShowUpsell(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.85, opacity: 0, y: 40 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.85, opacity: 0, y: 40 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 relative border-4 border-yellow-400"
+            >
+              <button
+                onClick={() => setShowUpsell(false)}
+                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                <X size={22} />
+              </button>
+
+              <div className="text-center mb-4">
+                <Badge className="bg-red-500 text-white font-black px-3 py-1 text-xs uppercase tracking-wider mb-3">
+                  🔥 Oferta Especial
+                </Badge>
+                <h2 className="text-2xl font-black text-slate-800 leading-tight">
+                  Espera! Antes de continuar...
+                </h2>
+                <p className="text-slate-500 text-sm mt-2">
+                  Você está prestes a levar o Plano Básico, mas temos uma oferta exclusiva pra você:
+                </p>
+              </div>
+
+              <Card className="border-4 border-yellow-400 rounded-2xl mb-5">
+                <CardContent className="p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Star className="text-yellow-500 fill-yellow-500" size={20} />
+                    <span className="font-black text-slate-800 text-lg">Plano Premium</span>
+                  </div>
+                  <div className="flex items-baseline gap-2 mb-3">
+                    <span className="text-slate-400 line-through text-sm">R$27</span>
+                    <span className="text-4xl font-black text-green-600">R$17</span>
+                    <span className="text-slate-500 text-sm font-bold">,00</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {["Tudo do Plano Básico", "🎁 Jogos de Memória das Letras", "🎁 Dominó das Sílabas", "🎁 Bingo do Alfabeto", "🎁 Caça-Palavras Infantil", "✅ Atualizações futuras"].map((item, i) => (
+                      <div key={i} className="flex items-center gap-2 text-sm text-slate-700">
+                        <CheckCircle2 size={15} className="text-green-500 shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Button className="w-full py-4 text-sm font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow mb-3">
+                SIM! QUERO O PREMIUM POR R$17
+              </Button>
+              <button
+                onClick={() => setShowUpsell(false)}
+                className="w-full text-xs text-slate-400 hover:text-slate-600 underline transition-colors"
+              >
+                Não, prefiro continuar com o Plano Básico por R$10
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
