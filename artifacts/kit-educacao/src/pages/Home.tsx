@@ -27,7 +27,7 @@ export default function Home() {
 
       {/* STICKY PROMO BAR */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-red-600 text-white text-center py-2.5 px-4 font-black text-sm md:text-base tracking-wide shadow-md">
-        🔥 PROMOÇÃO VÁLIDA APENAS HOJE! 🔥
+        PROMOÇÃO VÁLIDA APENAS HOJE!
       </div>
 
       {/* HERO SECTION */}
@@ -132,8 +132,8 @@ export default function Home() {
                     ))}
                   </div>
                   
-                  <Button className="w-full py-6 text-lg font-bold rounded-2xl bg-slate-800 hover:bg-slate-900 text-white mt-auto">
-                    QUERO O PLANO BÁSICO
+                  <Button className="w-full py-4 text-sm font-bold rounded-2xl bg-slate-800 hover:bg-slate-900 text-white mt-auto">
+                    PLANO BÁSICO
                   </Button>
                 </CardContent>
               </Card>
@@ -182,8 +182,8 @@ export default function Home() {
                     ))}
                   </div>
                   
-                  <Button className="w-full py-8 text-xl font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow hover:scale-[1.02] transition-transform shadow-lg mt-auto">
-                    QUERO O PLANO PREMIUM
+                  <Button className="w-full py-4 text-sm font-black rounded-2xl bg-green-500 hover:bg-green-600 text-white pulse-glow hover:scale-[1.02] transition-transform shadow-lg mt-auto">
+                    PLANO PREMIUM
                   </Button>
                 </CardContent>
               </Card>
